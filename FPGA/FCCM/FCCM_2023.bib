@@ -1,0 +1,423 @@
+@INPROCEEDINGS{10171498,
+  author={Sarkar, Rishov and Hao, Cong},
+  title={LightningSim: Fast and Accurate Trace-Based Simulation for High-Level Synthesis},
+  abstract={High-Level Synthesis allows hardware designers to create complex RTL designs using C/C++. The traditional HLS workflow involves iterations of C/C++ simulation for partial functional verification and HLS synthesis for coarse timing estimates. However, neither C/C++ simulation nor HLS synthesis estimates can account for complex behaviors like FIFO interactions and pipeline stalls, thereby obscuring problems like deadlocks and latency overheads. Such problems are revealed only through C/RTL co-simulation, which is typically orders of magnitude slower than either C/C++ simulation or HLS synthesis, far too slow to integrate into the edit-run development cycle. Addressing this, we propose LightningSim, a fast simulation tool for HLS that combines the speed of native C/C++ with the accuracy of C/RTL co-simulation. LightningSim directly operates on the LLVM intermediate representation (IR) code and accurately simulates a hardware design's dynamic behavior. First, it traces LLVM IR execution to capture the run-time information; second, it maps the static HLS scheduling information to the trace to simulate the dynamic behavior; third, it calculates stalls and deadlocks from inter-function interactions to get precise cycle counts. Evaluated on 33 benchmarks, LightningSim produces 99.9%-accurate timing estimates up to 95x faster than RTL simulation. Our code is publicly available on GitHub.11https://github.com/sharc-lab/LightningSim},
+  keywords={Bridges;Codes;Pipelines;System recovery;Benchmark testing;Dynamic scheduling;Hardware;High-Level Synthesis;LLVM;simulation},
+  doi={10.1109/FCCM57271.2023.00010},
+}
+
+@INPROCEEDINGS{10171589,
+  author={Khatti, Moazin and Tian, Xingyu and Chi, Yuze and Guo, Licheng and Cong, Jason and Fang, Zhenman},
+  title={PASTA: Programming and Automation Support for Scalable Task-Parallel HLS Programs on Modern Multi-Die FPGAs},
+  abstract={In recent years, there has been increasing adoption of FPGAs in datacenters as hardware accelerators, where a large population of end users are software developers. While high-level synthesis (HLS) facilitates software programming, it is still challenging to scale large accelerator designs on modern datacenter FPGAs that often consist of multiple dies and memory banks. More specifically, routing congestion and extra delays on these multi-die FPGAs often cause timing closure issues and severe frequency degradation at the physical design level, which are difficult to digest and optimize for high-level programmers using HLS. One promising approach to mitigate such issues is to develop a high-level task-parallel programming model with HLS and physical design co-optimization. Unfortunately, existing studies only support a programming model where tasks communicate with each other via FIFOs, while many applications are not streaming friendly and many existing accelerator designs heavily rely on buffer based communication between tasks. In this paper, we take a step further to support a task-parallel programming model where tasks can communicate via both FIFOs and buffers. To achieve this goal, we design and implement the PASTA framework, which takes a large task-parallel HLS design as input and automatically generates a high-frequency FPGA accelerator via HLS and physical design co-optimization. First, we design a decoupled latency-insensitive buffer channel that supports memory partitioning and ping-pong buffering, which is compatible with the vendor Vitis HLS compiler. In the frontend, we develop an easy-to-use programming interface to allow end users to use our buffer channel in their applications. In the backend, we provide automatic coarse-grained floorplanning and pipelining for designs that use our proposed buffer channel. We test PASTA on a set of task-parallel HLS designs that use buffers for task communication and show an average of 36% (up to 54%) frequency improvement for large design configurations.},
+  keywords={Sociology;Programming;Routing;Software;Task analysis;Statistics;Field programmable gate arrays;FPGAs;High-Level Synthesis;Frequency Optimizations;Multi-die FPGAs;Timing Closure;Physical Design},
+  doi={10.1109/FCCM57271.2023.00011},
+}
+
+@INPROCEEDINGS{10171476,
+  author={Wu, Zhuanhao and Gokhale, Maya and Lloyd, Scott and Patel, Hiren},
+  title={SCCL: An open-source SystemC to RTL translator},
+  abstract={We present SCCL, an open-source tool that translates SystemC designs into synthesizable register-transfer level (RTL). SCCL supports a subset of Accellera's SystemC synthesis standard based on the 2011 revision of C++. We use LLVM's Clang front-end to parse SystemC designs, and a suite of analysis passes to construct a SystemC-specific intermediate abstract syntax tree representation called Hcode. Hcode simplifies translation to other intermediate forms such as FIRRTL as well as direct transcription to SystemVerilog or VHDL. Currently, SCCL provides a translation phase to generate synthesizable SystemVerilog. Distinguishing aspects of SCCL include support for complex templated class descriptions that facilitate concise, parameterized hardware specification; introduction and full support for a new type of synthesizable channel called sc_stream that maps directly to standards such as AXI Stream, and a complete reference implementation targeting the Xilinx Vivado toolchain. We demonstrate SCCL's capabilities with a series of case studies including a highly templated SystemC implementation of the ZFP [1] floating-point codec. All case studies are deployed and executed on a Xilinx Zynq UltraScale+ FPGA platform.},
+  keywords={Industries;Codecs;VHDL;C++ languages;Syntactics;Systolic arrays;Hardware;n/a},
+  doi={10.1109/FCCM57271.2023.00012},
+}
+
+@INPROCEEDINGS{10171577,
+  author={Hao, Xiaochen and Zhang, Mingzhe and Sun, Ce and Tao, Zhuofu and Rong, Hongbo and Zhang, Yu and He, Lei and Petit, Eric and Chen, Wenguang and Liang, Yun},
+  title={Lasa: Abstraction and Specialization for Productive and Performant Linear Algebra on FPGAs},
+  abstract={Linear algebra can often be significantly expedited by spatial accelerators on FPGAs. As a broadly-adopted linear algebra library, BLAS requires extensive optimizations for routines that vary vastly in data reuse, bottleneck resources, matrix storage layouts, and data types. Existing solutions are stuck in the dilemma of productivity and performance. We introduce Lasa, a framework composed of a programming model and a compiler, that addresses the dilemma by abstracting (for productivity) and specializing (for performance) the architecture of a spatial accelerator. Lasa abstracts a compute and its I/O as two dataflow graphs. A compiler maps the graphs onto systolic arrays and a customized memory heirarchy. The compiler further specializes the architecture transparently. In this framework, we develop 14 key BLAS routines, and demonstrate performance in parity with expert-written HLS code for BLAS level 3 routines, >=80% machine peak performance for level 2 and 1 routines, and 1.6X-7X speed up by taking advantage of matrix properties of symmetry, triangularity and bandness.},
+  keywords={Productivity;Program processors;Computational modeling;Linear algebra;Computer architecture;Programming;Systolic arrays;n/a},
+  doi={10.1109/FCCM57271.2023.00013},
+}
+
+@INPROCEEDINGS{10171506,
+  author={Srinivasan, Srivatsan and Boutros, Andrew and Mahmoudi, Fatemehsadat and Betz, Vaughn},
+  title={Placement Optimization for NoC-Enhanced FPGAs},
+  abstract={Field-programmable gate array (FPGA) architectures have recently incorporated hardened networks-on-chip (NoCs) to enable more efficient and easier system-level integration. However, the embedding of hard NoCs presents a new challenge for FPGA computer-aided design (CAD); the tools need to optimize the placement of circuit netlist primitives to not only minimize total wirelength and critical path delay, but also consider the NoC traffic patterns between modules to minimize their aggregate bandwidth and/or meet latency constraints. This work enables flexible modeling of FPGA architectures with hard NoCs in the open-source versatile place & route (VPR) CAD flow, facilitating both CAD and architecture research. We enhance the placement engine in VPR to co-optimize traditional circuit implementation metrics (e.g. wirelength, critical path delay) and NoC performance metrics (e.g. congestion, bandwidth utilization, latency) when mapping an application design with NoC-attached modules to a candidate NoC-enhanced FPGA architecture. We test our VPR enhancements using a variety of synthetic benchmarks and verify that the placement engine can effectively optimize NoC aggregate bandwidth and meet specified latency constraints. Then, we present a complete flow that integrates VPR with a high-level SystemC architecture simulator, RAD-Sim, that can capture the NoC traffic flows of complete application designs and use it to drive VPR's placement optimizations. We showcase this combined flow using a real application design from the deep learning domain. The results show that our NoC-enhanced VPR flow can result in 2x reduction in NoC aggregate bandwidth (on average) compared to a NoC-agnostic flow, without affecting the design's wirelength or critical path delay.},
+  keywords={Measurement;Solid modeling;Design automation;Aggregates;Bandwidth;Delays;Integrated circuit modeling;network-on-chip;FPGA CAD;placement},
+  doi={10.1109/FCCM57271.2023.00014},
+}
+
+@INPROCEEDINGS{10171570,
+  author={Chen, Yuzong and Abdelfattah, Mohamed S.},
+  title={BRAMAC: Compute-in-BRAM Architectures for Multiply-Accumulate on FPGAs},
+  abstract={Deep neural network (DNN) inference using reduced integer precision has been shown to achieve significant improvements in memory utilization and compute throughput with little or no accuracy loss compared to full-precision floating-point. Modern FPGA-based DNN inference relies heavily on the on-chip block RAM (BRAM) for model storage and the digital signal processing (DSP) unit for implementing the multiply-accumulate (MAC) operation, a fundamental DNN primitive. In this paper, we enhance the existing BRAM to also compute MAC by proposing BRAMAC (Compute-in-BRAM Architectures for Multiply-Accumulate). BRAMAC supports 2's complement 2- to 8-bit MAC in a small dummy BRAM array using a hybrid bit-serial & bit-parallel data flow. Unlike previous compute-in-BRAM architectures, BRAMAC allows read/write access to the main BRAM array while computing in the dummy BRAM array, enabling both persistent and tiling-based DNN inference. We explore two BRAMAC variants: BRAMAC-2SA (with 2 synchronous dummy arrays) and BRAMAC-1DA (with 1 double-pumped dummy array). BRAMAC-2SA/BRAMAC-1DA can boost the peak MAC throughput of a large Arria-10 FPGA by $2.6\times/2.1\times,2.3\times/2.0\times$, and $1.9\times/1.7$ × for 2-bit, 4-bit, and 8-bit precisions, respectively at the cost of 6.8%/3.4% increase in the FPGA core area. By adding BRAMAC-2SA/BRAMAC-1DA to a state-of-the-art tiling-based DNN accelerator, an average speedup of $2.05\times/1.7\times$ and $1.33\times/1.52\times$ can be achieved for AlexNet and ResNet-34, respectively across different model precisions. Our code is available at: https://github.com/abdelfattah-lab/BRAMAC.},
+  keywords={Costs;Computational modeling;Random access memory;Computer architecture;Artificial neural networks;Digital signal processing;Throughput;n/a},
+  doi={10.1109/FCCM57271.2023.00015},
+}
+
+@INPROCEEDINGS{10171477,
+  author={Gunter, Andrew David and Wilton, Steven J.E.},
+  title={A Machine Learning Approach for Predicting the Difficulty of FPGA Routing Problems},
+  abstract={In this paper, we present a Machine Learning (ML) Mixture of Experts (MoE) technique to predict the number of iterations needed for a Pathfinder-based FPGA router to complete a routing problem. Given a placed circuit, our technique uses features gathered on each routing iteration to predict if the circuit is routable and how many more iterations will be required to successfully route the circuit. This enables early exit for routing problems which are unlikely to be completed in a target number of iterations. Such early exit may help to achieve a successful route within tractable time by allowing the user to quickly retry the circuit compilation with a different random seed, a modified circuit design, or a different FPGA. We demonstrate our predictor in the VTR 8 framework; compared to VTR's predictor, our ML predictor incurs lower prediction errors on the Koios Deep Learning and Titan23 benchmark suites. Based on our tests, equipping VTR with our ML predictor would reduce time wasted on unroutable designs by 31% while also allowing 28% more routable designs to be completed.},
+  keywords={Productivity;Deep learning;Law;Linear regression;Benchmark testing;Routing;Circuit synthesis;FPGA;Field-Programmable-Gate-Array;Routability;Routing;Machine-Learning},
+  doi={10.1109/FCCM57271.2023.00016},
+}
+
+@INPROCEEDINGS{10171573,
+  author={Wang, Chenjiu and He, Ke and Fan, Ruiqi and Wang, Xiaonan and Wang, Wei and Hao, Qinfen},
+  title={CXL over Ethernet: A Novel FPGA-based Memory Disaggregation Design in Data Centers},
+  abstract={Memory resources in data centers generally suffer from low utilization and lack of dynamics. Memory disaggregation solves these problems by decoupling CPU and memory, which currently includes approaches based on RDMA or interconnection protocols such as Compute Express Link (CXL). However, the RDMA-based approach involves code refactoring and higher latency. The CXL-based approach supports native memory semantics and overcomes the shortcomings of RDMA, but is limited within rack level. In addition, memory pooling and sharing based on CXL products are currently in the process of early exploration and still take time to be available in the future. In this paper, we propose the CXL over Ethernet approach that the host processor can access the remote memory with memory semantics through Ethernet. Our approach can support native memory load/store access and extends the physical range to cross server and rack levels by taking advantage of CXL and RDMA technologies. We prototype our approach with one server and two FPGA boards with 100 Gbps network and measure the memory access latency. Furthermore, we optimize the memory access path by using data cache and congestion control algorithm in the critical path to further lower access latency. The evaluation results show that the average latency for the server to access remote memory is $1.97\ \mu\mathrm{s}$, which is about 37% lower than the baseline latency in the industry. The latency can be reduced to 415 ns when memory accesses hit cache on FPGA.},
+  keywords={Industries;Data centers;Protocols;Codes;Semantics;Prototypes;Ethernet;n/a},
+  doi={10.1109/FCCM57271.2023.00017},
+}
+
+@INPROCEEDINGS{10171535,
+  author={Ding, Yuhao and Wu, Jiajun and Gao, Yizhao and Wang, Maolin and So, Hayden Kwok-Hay},
+  title={Model-Platform Optimized Deep Neural Network Accelerator Generation through Mixed-Integer Geometric Programming},
+  abstract={Although there are distinct power-performance advantages in customizing an accelerator for a specific combination of FPGA platform and neural network model, developing such highly customized accelerators is a challenging task due to the massive design space spans from the range of network models to be accelerated, the target platform's compute capability, and its memory capacity and performance characteristics. To address this architectural customization problem, an automatic design space exploration (DSE) framework using a mixed-integer geometric programming (MIGP) approach is presented. Given the set of DNN models to be accelerated and a generic description of the target platform's compute and memory capabilities as input, the proposed framework automatically customizes an architectural template for the platform-model combination and produces the associated I/O schedule to maximize its end-to-end performance. By formulating DNN inference as a multi-level loop tiling problem, the proposed framework first customizes an accelerator template that consists of a parameterizable array architecture with SIMD execution cores and a customizable memory hierarchy using a MIGP to maximize the expected resource utilization. Subsequently, a second MIGP is used to schedule memory and compute operations as tiles to improve on-chip data reuse and memory bandwidth utilization. Experimental results from a wide range of neural network models and FPGA platform combinations show that the proposed scheme is able to produce accelerators with performance comparable to the state-of-the-art. The proposed DSE framework and the resulting hardware/software generator are available as an open-source package called AGNA with the hope that it may facilitate vendor-agnostic DNN accelerator development from the research community in the future.},
+  keywords={Schedules;Processor scheduling;Computational modeling;Artificial neural networks;Computer architecture;Programming;Hardware;hardware generation;machine learning;FPGA},
+  doi={10.1109/FCCM57271.2023.00018},
+}
+
+@INPROCEEDINGS{10171562,
+  author={Wu, Jiajun and Zhou, Jiajun and Gao, Yizhao and Ding, Yuhao and Wong, Ngai and So, Hayden Kwok-Hay},
+  title={MSD: Mixing Signed Digit Representations for Hardware-efficient DNN Acceleration on FPGA with Heterogeneous Resources},
+  abstract={By quantizing weights with different precision for different parts of a network, mixed-precision quantization promises to reduce the hardware cost and improve the speed of deep neural network (DNN) accelerators that typically operate with a fixed quantization scheme. However, the additional control needed, and the decreased hardware efficiency arising from multi-precision operations have made mixed-precision quantization schemes challenging to deploy in practice. In this paper, a practical mixed-precision quantization framework called MSD that leverages the heterogeneous computing resources on FPGA to perform bit-serial and bit-parallel operations simultaneously is presented. MSD combines the use of a custom restricted signed digit (RSD) representation, which utilizes a limited number of effectual bits, and the conventional 2's complement representation to quantize DNN weights. Depending on the availability of fine-grained and coarse-grained resources, MSD encodes a subset of weights with RSD to allow highly efficient bit-serial multiply-accumulate implementation using LUT resources. Furthermore, the number of effectual bits used in RSD is optimized to match the bit-serial hardware latency to the bit-parallel operation on the coarse-grained resources to ensure the highest run-time utilization of all on-chip resources. Experiments show that MSD achieved a 1.36× speedup on the ResNet-18 model over the state-of-the-art, and a remarkable 4.91% higher accuracy on MobileNet-V2.},
+  keywords={Quantization (signal);Processor scheduling;Computational modeling;Artificial neural networks;Optimal scheduling;Hardware;Table lookup;FPGA;Hardware Acceleration;DNN;Signed Digit Reresentation},
+  doi={10.1109/FCCM57271.2023.00019},
+}
+
+@INPROCEEDINGS{10171591,
+  author={Khataei, Alireza and Singh, Gaurav and Bazargan, Kia},
+  title={Optimizing Hybrid Binary-Unary Hardware Accelerators Using Self-Similarity Measures},
+  abstract={Unary computing is a relatively new method for implementing non-linear functions using few hardware resources compared to binary computing. In its original form, unary computing provides no trade-off between accuracy and hardware cost. In this work, we propose a novel self-similarity-based method to optimize the previous hybrid binary-unary method and provide it with the trade-off between accuracy and hardware cost by introducing controlled levels of approximation. Given a target maximum error, our method breaks a function into sub-functions and tries to find the minimum set of unique sub-functions that can derive all the other ones through trivial bit-wise transformations. We compare our method to previous works such as HBU (hybrid binary-unary) and FloPoCo-PPA (piece-wise polynomial approximation) on a number of non-linear functions including Log, Exp, Sigmoid, GELU, Sin, and Sqr, which are used in neural networks and image processing applications. Without any loss of accuracy, our method can improve the area-delay-product hardware cost of HBU on average by 7% at 8-bit, 20% at 10-bit, and 35% at 12-bit resolutions. Given the approximation of the least significant bit, our method reduces the hardware cost of HBU on average by 21% at 8-bit, 49% at 10-bit, and 60% at 12-bit resolutions, and using the same error budget as given to FloPoCo-PPA, it reduces the hardware cost of FloPoCo-PPA on average by 79% at 8-bit, 58% at 10-bit, and 9% at 12-bit resolutions. We finally show the benefits of our method by implementing a 10-bit homomorphic filter, which is used in image processing applications. Our method can implement the filter with no quality loss at lower hardware cost than what the previous approximate and exact methods can achieve.},
+  keywords={Costs;Image resolution;Filtering;Neural networks;Measurement uncertainty;Transformers;Approximation error;n/a},
+  doi={10.1109/FCCM57271.2023.00020},
+}
+
+@INPROCEEDINGS{10171484,
+  author={He, Pengzhou and Bao, Tianyou and Tu, Yazheng and Xie, Jiafeng},
+  title={Efficient Implementation of Ring-Binary-LWE-based Lightweight PQC Accelerator on the FPGA Platform},
+  abstract={Post-quantum cryptography (PQC) has gained sub-stantial attention from various communities recently. Along with the ongoing National Institute of Standards and Technology (NIST) PQC standardization process that targets the general-purpose PQC algorithms, the research community is also looking for efficient lightweight PQC schemes. Among this direction of efforts, Ring-Binary-Learning-with-Errors (RBLWE)-based encryption scheme (RBLWE-ENC) is regarded as a promising lightweight PQC fitting Internet-of-Things (IoT) and edge computing applications. As hardware implementation for PQC algorithms has become one of the major advances in the field, in this paper, we follow this trend to present an efficient implementation of RBLWE-ENC lightweight accelerator on the field-programmable gate array (FPGA) platform. Overall, we have demonstrated three coherent interdependent stages of efforts: (i) we have presented detailed derivation processes to formulate the proposed algorithmic operation; (ii) we have then implemented the proposed algorithm into a desired hardware accelerator; and (iii) we provided thorough complexity analysis and comparison to showcase the superior performance of the proposed accelerator over the state-of-the-art designs, e.g., the proposed accelerator with $v=8$ has at least 66.67% less area-time complexities than the existing ones (Virtex-7 FPGA). We hope the outcome of this work can facilitate lightweight PQC development.},
+  keywords={Technological innovation;Fitting;Standardization;NIST;Market research;Complexity theory;Encryption;Efficient implementation;FPGA;lightweight PQC accelerator;Ring-Binary-Learning-with-Errors},
+  doi={10.1109/FCCM57271.2023.00021},
+}
+
+@INPROCEEDINGS{10171508,
+  author={Biggs, Benjamin and Bouganis, Christos-Savvas and Constantinides, George},
+  title={ATHEENA: A Toolflow for Hardware Early-Exit Network Automation},
+  abstract={The continued need for improvements in accuracy, throughput, and efficiency of Deep Neural Networks has resulted in a multitude of methods that make the most of custom architectures on FPGAs. These include the creation of hand-crafted networks and the use of quantization and pruning to reduce extraneous network parameters. However, with the potential of static solutions already well exploited, we propose to shift the focus to using the varying difficulty of individual data samples to further improve efficiency and reduce average compute for classification. Input-dependent computation allows for the network to make runtime decisions to finish a task early if the result meets a confidence threshold. Early-Exit network architectures have become an increasingly popular way to implement such behaviour in software. We create A Toolflow for Hardware Early-Exit Network Automation (ATHEENA), an automated FPGA toolflow that leverages the probability of samples exiting early from such networks to scale the resources allocated to different sections of the network. The toolflow uses the data-flow model of fpgaConvNet, extended to support Early-Exit networks as well as Design Space Exploration to optimize the generated streaming architecture hardware with the goal of increasing throughput/reducing area while maintaining accuracy. Experimental results on three different networks demonstrate a throughput increase of 2.00× to 2.78× compared to an optimized baseline network implementation with no early exits. Additionally, the toolflow can achieve a throughput matching the same baseline with as low as 46% of the resources the baseline requires.},
+  keywords={Quantization (signal);Automation;Computer architecture;Transforms;Throughput;Hardware;Space exploration;FPGA;Deep Learning;Early-Exit;Input Dependent;Inference Acceleration;Automated Toolflow},
+  doi={10.1109/FCCM57271.2023.00022},
+}
+
+@INPROCEEDINGS{10171480,
+  author={Jain, Abhishek Kumar and Ravishankar, Chirag and Omidian, Hossein and Kumar, Sharan and Kulkarni, Maithilee and Tripathi, Aashish and Gaitonde, Dinesh},
+  title={Modular and Lean Architecture with Elasticity for Sparse Matrix Vector Multiplication on FPGAs},
+  abstract={The use of domain-specific accelerators is becoming prominent for a variety of emerging domains such as graph analytics and HPC, where most of the computations revolve around Sparse Matrix-Vector (SpMV) Multiplication. Many of the existing SpMV accelerators do not scale well on FPGA fabric and exhibit significant performance and area overheads [1]–[3]. With the increased external memory bandwidths supported by FPGA platforms, SpMV accelerator design sizes are growing rapidly and exhibit timing closure challenges in physical implementation [4], [5]. To utilize all the High Bandwidth Memory (HBM) channels on the FPGA device, accelerator designers rely on the reuse and replication of the processing elements (PEs). As the number of PEs in a design grows, the achieved frequency of these large designs is often much lower than a single PE design [4], [5]. In this paper, we present a modular and lean architecture for the SpMV workload enabling elastic communication between building blocks. The proposed SpMV accelerator uses single-precision floating-point arithmetic (FP32) and achieves a frequency of 465 MHz for single-instance implementation. The lean nature of the design enables the scaling of the accelerator to sixteen instances, which utilizes all of the 32 HBM pseudo-channels available on the Alveo U280 FPGA platform. The accelerator design with sixteen SpMV instances, spanning multiple FPGA dies, can close timing at 310 MHz which is 80% higher than GraphLily [4] and 40% higher than HiSparse [5]. We demonstrate up to 50 GFLOPS performance on the Alveo U280 FPGA Platform which is 2.5× of GraphLily [4].},
+  keywords={Performance evaluation;Architecture;Computer architecture;Bandwidth;Elasticity;Fabrics;Timing;n/a},
+  doi={10.1109/FCCM57271.2023.00023},
+}
+
+@INPROCEEDINGS{10171592,
+  author={Toupas, Petros and Montgomerie-Corcoran, Alexander and Bouganis, Christos-Savvas and Tzovaras, Dimitrios},
+  title={HARFLOW3D: A Latency-Oriented 3D-CNN Accelerator Toolflow for HAR on FPGA Devices},
+  abstract={For Human Action Recognition tasks (HAR), 3D Convolutional Neural Networks have proven to be highly effective, achieving state-of-the-art results. This study introduces a novel streaming architecture-based toolflow for mapping such models onto FPGAs considering the model's inherent characteristics and the features of the targeted FPGA device. The HARFLOW3D toolflow takes as input a 3D CNN in ONNX format and a description of the FPGA characteristics, generating a design that minimises the latency of the computation. The toolflow is comprised of a number of parts, including (i) a 3D CNN parser, (ii) a performance and resource model, (iii) a scheduling algorithm for executing 3D models on the generated hardware, (iv) a resource-aware optimisation engine tailored for 3D models, (v) an automated mapping to synthesizable code for FPGAs. The ability of the toolflow to support a broad range of models and devices is shown through a number of experiments on various 3D CNN and FPGA system pairs. Furthermore, the toolflow has produced high-performing results for 3D CNN models that have not been mapped to FPGAs before, demonstrating the potential of FPGA-based systems in this space. Overall, HARFLOW3D has demonstrated its ability to deliver competitive latency compared to a range of state-of-the-art hand-tuned approaches, being able to achieve up to 5× better performance compared to some of the existing works. The tool is available at https://github.com/ptoupas/harflow3d.},
+  keywords={Performance evaluation;Solid modeling;Three-dimensional displays;Computational modeling;Transformers;Hardware;Convolutional neural networks;FPGA;Toolflow;3D CNNs;Human Action Recognition},
+  doi={10.1109/FCCM57271.2023.00024},
+}
+
+@INPROCEEDINGS{10171482,
+  author={Huegle, Lukas and Gotthard, Martin and Meyers, Vincent and Krautter, Jonas and Gnad, Dennis R. E. and Tahoori, Mehdi B.},
+  title={Power2Picture: Using Generative CNNs for Input Recovery of Neural Network Accelerators through Power Side-Channels on FPGAs},
+  abstract={Artificial neural networks pervade almost all areas of today's life, being used for both simple image classification tasks as well as highly complex decision making in mission-critical tasks. This makes artificial neural networks an attractive target for attackers to recover the model architecture or user inputs and outputs through either classical software vulnerabilities or hardware side-channel and fault attacks. With increasing complexity of the models, smaller companies now often opt for pre-trained public models, which are then used with potentially sensitive inputs, for instance, in medical applications. In this work, we present a novel remote side-channel attack methodology to steal neural network inputs using generative convolutional neural networks. After measuring voltage fluctuations using on-chip sensors, we are able to recover the original inputs to image classifiers on different FPGA platforms. Our results prove the effectiveness of our attack, as we are able to recover inputs from networks running on different devices, with different datasets, and under different operating conditions.},
+  keywords={Training;Privacy;Voltage measurement;Voltage fluctuations;Side-channel attacks;Software;System-on-chip;neural network;side-channel;attack;CNN;FPGA;input},
+  doi={10.1109/FCCM57271.2023.00025},
+}
+
+@INPROCEEDINGS{10171537,
+  author={Wu, Xin and Kenter, Tobias and Schade, Robert and Kühne, Thomas D. and Plessl, Christian},
+  title={Computing and Compressing Electron Repulsion Integrals on FPGAs},
+  abstract={The computation of electron repulsion integrals (ERIs) over Gaussian-type orbitals (GTOs) is a challenging problem in quantum-mechanics-based atomistic simulations. In practical simulations, several trillions of ERIs may have to be computed for every time step. In this work, we investigate FPGAs as accelerators for the ERI computation. We use template parameters, here within the Intel oneAPI tool flow, to create customized designs for 256 different ERI quartet classes, based on their orbitals. To maximize data reuse, all intermediates are buffered in FPGA on-chip memory with customized layouts. The pre-calculation of intermediates also helps to overcome data dependencies caused by multi-dimensional recurrence relations. The involved loop structures are partially or even fully unrolled for high throughput of FPGA kernels. Furthermore, a lossy compression algorithm utilizing arbitrary bitwidth integers is integrated in the FPGA kernels. To our best knowledge, this is the first work on ERI computation on FPGAs that supports more than just the single most basic quartet class. Also, the integration of ERI computation and compression is a novelty that is not even covered by CPU or GPU libraries so far. Our evaluation shows that using 16-bit integer for the ERI compression, the fastest FPGA kernels exceed the performance of 10 GERIS ($10\times 10^{9}$ ERIs per second) on one Intel Stratix 10 GX 2800 FPGA, with maximum absolute errors around 10−7 - 10−5 Hartree. The measured throughput can be accurately explained by a performance model. The FPGA kernels deployed on 2 FPGAs outperform similar computations using the widely used libint reference on a two-socket server with 40 Xeon Gold 6148 CPU cores of the same process technology by factors up to 6.0x and on a new two-socket server with 128 EPYC 7713 CPU cores by up to 1.9x.},
+  keywords={Gold;Computational modeling;Throughput;Libraries;Orbits;Numerical models;System-on-chip;n/a},
+  doi={10.1109/FCCM57271.2023.00026},
+}
+
+@INPROCEEDINGS{10171572,
+  author={Zhang, Yuying and Sathi, Sarveswara Reddy and Kou, Zili and Sinha, Sharad and Zhang, Wei},
+  title={Tensor-Product-Based Accelerator for Area-efficient and Scalable Number Theoretic Transform},
+  abstract={Fully Homomorphic Encryption (FHE), which enables arbitrary computation to be performed directly on encrypted data, is becoming promising for privacy-oriented applications, paving the way for widespread adoption of cloud computing with ideal security. The challenge for FHE lies in the speed-optimized and area-optimized implementation of Number Theoretic Transform (NTT), which is the most computation-intensive primitive in FHE. Moreover, most existing works concentrate on NTT implementations with small moduli and limited levels of parallelism. The NTT designs for a wider range of parameters with high scalability, however, are not fully developed. This paper proposes an FPGA-based hardware accelerator for NTT with high speed and area efficiency. A novel algorithmic implementation of NTT modeled on tensor products is first proposed, which provides high flexibility in parameter sets and high scalability in processing elements (PEs). Different levels of parallelism are then explored to adapt to the trade-off between performance and area efficiency. With the help of stride permutation, a non-conflict data flow control is built to significantly simplify the memory access pattern, contributing to higher performance of NTT. Implemented on a Xilinx VIRTEX-7 platform, our RTL-based design outperforms state-of-the-art FPGA works customized for FHE by 1.21× ∼ 2.73× in performance and 1.11× ∼ 9.81× in area efficiency. It can achieve an enhancement of 2.49×/ 1.25×/ 2.53×/ 2.15× on average on the resource usage of LUTs/ FFs/ BRAMs/ DSPs, respectively.},
+  keywords={Adaptation models;Tensors;Scalability;Transforms;Parallel processing;Mathematical models;Homomorphic encryption;n/a},
+  doi={10.1109/FCCM57271.2023.00027},
+}
+
+@INPROCEEDINGS{10171487,
+  author={Lu, Alec and Fang, Zhenman},
+  title={SQL2FPGA: Automatic Acceleration of SQL Query Processing on Modern CPU-FPGA Platforms},
+  abstract={Today's big data query engines are constantly under pressure to keep up with the rapidly increasing demand for faster processing of more complex workloads. In the past few years, FPGA-based database acceleration efforts have demon-strated promising performance improvement with good energy efficiency. However, few studies target the programming and design automation support to leverage the FPGA accelerator benefits in query processing. Most of them rely on the SQL query plan generated by CPU query engines and manually map the query plan onto the FPGA accelerators, which is tedious and error-prone. Moreover, such CPU-oriented query plans do not consider the utilization of FPGA accelerators and could lose more optimization opportunities. In this paper, we present SQL2FPGA, an FPGA accelerator-aware compiler to automatically map SQL queries onto the heterogeneous CPU-FPGA platforms. Our SQL2FPGA front-end takes an optimized logical plan of a SQL query from a database query engine and transforms it into a unified operator-level intermediate representation. To generate an optimized FPGA-aware physical plan, SQL2FPGA implements a set of compiler optimization passes to 1) improve operator acceleration coverage by the FPGA, 2) eliminate redundant computation during physical execution, and 3) minimize data transfer overhead between operators on the CPU and FPGA. Finally, SQL2FPGA generates the associated query acceleration code for heterogeneous CPUFPGA system deployment. Compared to the widely used Apache Spark SQL framework running on the CPU, SQL2FPGA—using two AMD/Xilinx HBM-based Alveo U280 FPGA boards—achieves an average performance speedup of 10.1x and 13.9x across all 22 TPC-H benchmark queries in a scale factor of 1GB (SF1) and 30GB (SF30), respectively.},
+  keywords={Design automation;Databases;Query processing;Transforms;Programming;Data transfer;Energy efficiency;FPGA acceleration;SQL query compilation;heterogenous CPU-FPGA platform;high-level synthesis;HLS overlay accelerator},
+  doi={10.1109/FCCM57271.2023.00028},
+}
+
+@INPROCEEDINGS{10171566,
+  author={Chen, Hanqiu and Hao, Cong},
+  title={DGNN-Booster: A Generic FPGA Accelerator Framework For Dynamic Graph Neural Network Inference},
+  abstract={Dynamic Graph Neural Networks (DGNNs) are becoming increasingly popular due to their effectiveness in analyzing and predicting the evolution of complex interconnected graph-based systems. However, hardware deployment of DGNNs still remains a challenge. First, DGNNs do not fully utilize hardware resources because temporal data dependencies cause low hardware parallelism. Additionally, there is currently a lack of generic DGNN hardware accelerator frameworks, and existing GNN accelerator frameworks have limited ability to handle dynamic graphs with changing topologies and node features. To address the aforementioned challenges, in this paper, we propose DGNN-Booster, which is a novel Field-Programmable Gate Array (FPGA) accelerator framework for real-time DGNN inference using High-Level Synthesis (HLS). It includes two different FPGA accelerator designs with different dataflows that can support the most widely used DGNNs. We showcase the effectiveness of our designs by implementing and evaluating two representative DGNN models on ZCU102 board and measuring the end-to-end performance. The experiment results demonstrate that DGNN-Booster can achieve a speedup of up to 5.6× compared to the CPU baseline (6226R), 8.4× compared to the GPU baseline (A6000) and 2.1× compared to the FPGA baseline without applying optimizations proposed in this paper. Moreover, DGNN-Booster can achieve over 100× and over 1000× runtime energy efficiency than the CPU and GPU baseline respectively. Our implementation code and on-board measurements are publicly available at https://github.com/sharc-lab/DGNN-Booster.},
+  keywords={Runtime;Graphics processing units;Parallel processing;Graph neural networks;Real-time systems;Energy efficiency;Topology;n/a},
+  doi={10.1109/FCCM57271.2023.00029},
+}
+
+@INPROCEEDINGS{10171529,
+  author={Keilbart, Chris and Gao, Yuhui and Chua, Martin and Matthews, Eric and Wilton, Steven J.E. and Shannon, Lesley},
+  title={Designing a configurable IEEE-compliant FPU that supports variable precision for soft processors},
+  abstract={FPGAs are an increasingly popular medium for many high-performance data center workloads and the rapidly-expanding artificial intelligence domain. These applications often make extensive use of floating-point (FP) numbers defined by the IEEE 754 standard [1]. Although researchers have extensively studied FPGA-based hardware FP implementations, existing work has largely focused on standalone and throughput-optimized data-path designs. Such designs optimize performance by increasing throughput with long pipelines and high frequencies. This approach is not suitable for soft processors, which are more sensitive to latency in order to reduce stalls due to data hazards. Additionally, the frequency ceiling imposed by other internal components of the soft processor necessarily limits the maximum operating frequency of the Floating-Point Unit (FPU).},
+  keywords={Data centers;Program processors;Pipelines;Throughput;Hazards;Hardware;High frequency;Soft processors;Floating-point unit;RISC-V;FPGA},
+  doi={10.1109/FCCM57271.2023.00030},
+}
+
+@INPROCEEDINGS{10171489,
+  author={Yang, Geng and Lei, Jie and Fang, Zhenman and Li, Yunsong and Zhang, Jiaqing and Xie, Weiying},
+  title={HyBNN: Quantifying and Optimizing Hardware Efficiency of Binary Neural Networks},
+  abstract={Binary neural network (BNN) has recently presented a promising opportunity for deep learning inferences on resource-constrained edge devices. Using extreme data precision, i.e., 1-bit weight and 1-bit activation, BNN not only significantly reduces the network memory footprint, but also trades massive multiply-accumulate operations for much cheaper logical XNOR and population count operations. However, our investigation reveals that, to achieve satisfactory accuracy gains, state-of-the-art (SOTA) BNNs, such as FracBNN [4] and ReActNet [1], usually have to incorporate various auxiliary floating-point ($AFP$) components and increase the model size, which in turn degrades the hardware performance efficiency.},
+  keywords={Deep learning;Computational modeling;Neural networks;Sociology;Hardware;Statistics;n/a},
+  doi={10.1109/FCCM57271.2023.00031},
+}
+
+@INPROCEEDINGS{10171534,
+  author={Kono, Fumiya and Nakasato, Naohito and Nakata, Maho},
+  title={Accelerating 128-bit Floating-Point Matrix Multiplication on FPGAs},
+  abstract={General Matrix Multiplication (GEMM), $C=\alpha AB+\beta C$ with input matrices $A, B$ and scalar parameters $\alpha,\beta$, is widely used in scientific and engineering computations. Its precision is critical in determining the accuracy of the target applications. The requirements for the number of bits to represent floating-point (FP) numbers depend on individual applications. As the IEEE 754 standard [1] defines, FP formats and arithmetic are available in various precision, such as binary32 and binary64. Operations with higher precision like binary128 are desired for specific applications represented by Semidefinite Programming (SDP), a natural extension of linear programming that aims to minimize linear functions subject to certain constraints. Since binary128 is hardly supported as hardware, the performance of applications relying on its arithmetic is typically 100 to 1000x slower than that only relying on binary64. Therefore, acceleration of binary128 arithmetic is crucial to solve SDP and applications demanding binary128 fast.},
+  keywords={Linear programming;Hardware;Convex functions;Standards;Field programmable gate arrays;Arithmetic;n/a},
+  doi={10.1109/FCCM57271.2023.00032},
+}
+
+@INPROCEEDINGS{10171497,
+  author={Heer, Maximilian Jakob and Quevedo, Jose and Abdelatti, Marwan F. and Sendag, Resit and Sodhi, Manbir},
+  title={Efficient Implementation of a Genetic Algorithm for the Capacitated Vehicle Routing Problem on a High-Performance FPGA},
+  abstract={The Capacitated Vehicle Routing Problem (CVRP) is one of the most relevant optimization problems in operations research and logistics nowadays. While current state-of-the-art solutions to this problem implement evolutionary approaches such as Genetic Algorithms (GAs) on GPUs and multi-core CPUs, this work focuses on implementing a GA for CVRP on a high-performance FPGA to achieve an improved calculation efficiency: While maintaining a comparable solution quality and speed, the FPGA consumes only a fraction of the energy required by traditional computing platforms. This is achieved through leveraging algorithmic parallelism by a custom-fitted hardware architecture, combined with customized data representation for efficient processing.},
+  keywords={Operations research;Vehicle routing;Computer architecture;Parallel processing;Hardware;Field programmable gate arrays;Optimization;Capacitated Vehicle Routing Problem;Operations Research;FPGA;Evolutionary Algorithms;Optimization;Genetic Algorithm},
+  doi={10.1109/FCCM57271.2023.00033},
+}
+
+@INPROCEEDINGS{10171558,
+  author={Lu, Haodong and Mei, Qichang and Wang, Kun},
+  title={An Efficient Piecewise Linear Approximation of Non-linear Operations for Transformer Inference},
+  abstract={Transformer-based models have achieved remarkable performance across various tasks, while the computational complexity presents an obstacle for deploying on resource-constrained devices. To this end, this paper proposes an efficient approximation framework termed NPLA for approximating non-linear operations during Transformer inference on hardware accelerators. Specifically, NPLA enables the approximation of non-linear operations using non-uniform piecewise linear functions and directly converts coefficients into LUTs for hardware implementation. Experimental results demonstrate that NPLA can reduce the hardware cost by 13.43× in LUTs and 1.98× in DSP compared to the state-of-the-art method.},
+  keywords={Performance evaluation;Costs;Computational modeling;Piecewise linear approximation;Transformers;Table lookup;Task analysis;n/a},
+  doi={10.1109/FCCM57271.2023.00034},
+}
+
+@INPROCEEDINGS{10171552,
+  author={Yuvaraj, Prithviraj and Akalantar, Amin and Keogh, Eamon and Brisk, Philip},
+  title={Feature Extraction Accelerator for Streaming Time Series},
+  abstract={We present an FPGA-based accelerator architecture that can rapidly extract features from streaming time series. The accelerator currently extracts 25 features, and leaves approximately 30% of the resources unused on an AMD/Xilinx Alveo U280 FPGA. The FPGA-based accelerator can extract the same set of features significantly faster than a GPU or multi-core CPU while consuming far less power. Additional features can be extracted if desired, as long as doing so does not exceed the resource capacity of the FPGA.},
+  keywords={Time series analysis;Graphics processing units;Accelerator architectures;Feature extraction;Field programmable gate arrays},
+  doi={10.1109/FCCM57271.2023.00035},
+}
+
+@INPROCEEDINGS{10171542,
+  author={Dai, Yuan and Qiu, Yunhui and Zhu, Qilong and Li, Jingyuan and Yin, Wenbo and Wang, Lingli},
+  title={UPTRA: An Ultra-Parameterized Temporal CGRA Modeling and Optimization},
+  abstract={Temporal Coarse-Grained Reconfigurable Architecture (CGRA) is a typical category of CGRA that supports single-cycle context switching and time-multiplexing hardware resources to perform both spatial and temporal computations. Compared with the spatial CGRA, it can be used in area and power budget-constrained scenarios, with the sacrifice of the throughput. Therefore, achieving minimum Initialization Interval (II) for higher throughput is the main objective in many works for temporal CGRA mapping.},
+  keywords={Computational modeling;Switches;Throughput;Hardware;Reconfigurable architectures;Optimization;Temporal CGRA;Architecture modeling;Mapping algorithm},
+  doi={10.1109/FCCM57271.2023.00036},
+}
+
+@INPROCEEDINGS{10171513,
+  author={Karle, Christian and Neu, Marc and Pfau, Johannes and Sperling, Jan and Becker, Jürgen},
+  title={ReLoDAQ: Resource-Efficient, Low-Overhead 200 Gbits−1 Data Acquisition System for 6G Prototyping},
+  abstract={Existing Data Acquisition (DAQ) systems are not suitable for increased data rates of currently proposed 6G systems. They support only unidirectional communication, cannot store large amounts of data, require resource-intensive FPGA implementations due to use of complex transmission protocols or focus only on FPGA-to-FPGA connections. In our work, we therefore introduce a DAQ system based on RFSoC FPGAs and commodity server hardware, using plain Ethernet as communication protocol to reduce complexity and overhead.},
+  keywords={6G mobile communication;Protocols;Data acquisition;Ethernet;Hardware;Complexity theory;Servers;DAQ System;6G Prototyping;RFSoC},
+  doi={10.1109/FCCM57271.2023.00037},
+}
+
+@INPROCEEDINGS{10171524,
+  author={Aizaz, Zainab and Khare, Kavita and Tirmizi, Aizaz},
+  title={FASBM: FPGA-specific Approximate Sum-based Booth multipliers for energy efficient Hardware Acceleration of Image Processing and Machine Learning Applications},
+  abstract={In order to boost the performance of FPGA based resource-constrained embedded Image processing and Machine Learning applications, energy efficient approximate softcore Booth multipliers are designed using Adapative Logic modules (ALM) on Intel FPGAs. Two partial products of a multiplier partial product matrix are merged together by addition followed by a Karnaugh map reduction in a unique way. The two merged partial products are then mapped on a single six input ALM, in order to reduce the total resource utilization of the circuit.},
+  keywords={Image processing;Machine learning;Energy efficiency;Resource management;Field programmable gate arrays;Hardware acceleration;FPGA;Softcore multipliers;Machine learning},
+  doi={10.1109/FCCM57271.2023.00038},
+}
+
+@INPROCEEDINGS{10171569,
+  author={Zhou, Gong-Lang and Guo, Kaiyuan and Chen, Xiang and Leung, Kwok Wa},
+  title={SpCNA: An FPGA-based Accelerator for Point Cloud Convolutional Neural Networks},
+  abstract={3D convolutional neural networks (CNNs) are commonly used to process and analyze point clouds for object detection. However, the submanifold sparse convolutions and traditional sparse convolutions, which play important roles in 3D CNNs on point cloud, often encounter performance issues when accelerated by existing convolutional neural network accelerators due to the unstructured sparsity of sparse convolution. In this paper, we present SpCNA, an FPGA-based accelerator for sparse CNNs on 3D point clouds. To avoid computations that involve a large number of zeros in point cloud, it utilizes hash tables to map input-weight-output pairs. The computational performance of our design achieves 11.00 GFLOP/s. It can provide 1.2× and 1.98× energy efficiency improvement compared to Nvidia Xavier SoC and Nvidia 2080ti GPU, respectively.},
+  keywords={Point cloud compression;Three-dimensional displays;Graphics processing units;Object detection;Energy efficiency;Convolutional neural networks;n/a},
+  doi={10.1109/FCCM57271.2023.00039},
+}
+
+@INPROCEEDINGS{10171493,
+  author={Drewes, Anna and Burtsev, Vitalii and Gurumurthy, Bala and Wilhelm, Martin and Broneske, David and Saake, Gunter and Pionteck, Thilo},
+  title={A Flexible and Scalable Reconfigurable FPGA Overlay Architecture for Data-Flow Processing},
+  abstract={We present a flexible and scalable FPGA overlay architecture for data-flow applications. The overlay consists of a 2D grid of tiles consisting of compute units that can be exchanged at runtime. The overlay can deal with unbalanced data-flow graphs and is based on AXI-Stream to facilitate extensibility using IP and High-Level Synthesis. To support compute units that also require random access to the system memory, AXI4-ports can be enabled per tile at design-time. We implement a prototype of the overlay architecture tailored to the application domain of analytical query processing on a Xilinx Alveo U280 board. In this system, an overlay grid of $11\times 4$ compute unit tiles occupies one-third of the available resources. with a design I/O throughput of $11\times 3.75\ \text{GB}/\mathrm{s}$. The overlay and HLS-based SIMD compute units provide full-throughput data processing, but are limited by the memory subsystem implemented with vendor IPs.},
+  keywords={Runtime;Query processing;Memory management;Prototypes;Throughput;Data processing;Extensibility;FPGA;Overlay Architecture;Dynamic Partial Reconfiguration;Data-Flow Graph;Analytical Query Processing},
+  doi={10.1109/FCCM57271.2023.00040},
+}
+
+@INPROCEEDINGS{10171527,
+  author={Filgueras, Antonio and Vidal, Miquel and Jiménez-González, Daniel and Álvarez, Carlos and Martorell, Xavier},
+  title={Improving Performance of HPC Kernels on FPGAs Using High-Level Resource Management},
+  abstract={In state-of-the-art FPGA, especially in chiplet-based devices, place and route has become an important challenge due to an increase in device size and complexity. In the same way, off-chip memory resources have grown in size and number of memory modules. Making efficient use of them has become a difficult task.},
+  keywords={Performance evaluation;Memory modules;Complexity theory;Resource management;Task analysis;Kernel;Field programmable gate arrays;parallel programming models;FPGA design tools;high performance computing;FPGA;matrix multiplication;high-level synthesis},
+  doi={10.1109/FCCM57271.2023.00041},
+}
+
+@INPROCEEDINGS{10171544,
+  author={Bickerstaff, James and Kljucaric, Luke and George, Alan D.},
+  title={Accelerating Graph Analytics with oneAPI and Intel FPGAs},
+  abstract={Graphs are a popular and effective way to represent relationships between data points in a network due to their simple data abstraction and low storage cost per data point. However, as data continues to grow, the processing complexity of graph operations also significantly increases. Thus, there is a need to accelerate graph processing through specialized techniques and hardware in order to improve analytical throughput. This research uses the oneAPI toolkit with SYCL for FPGAs and leverages the increased productivity when creating designs, as compared to traditional hardware description language methodologies. The oneAPI toolkit is used in the creation of minimum-spanning-tree (MST) and breadth-first search (BFS) accelerators, evaluating the impact of different high-level design choices on the overall performance observed.},
+  keywords={Productivity;Costs;Throughput;Hardware;Complexity theory;Field programmable gate arrays;FPGA;Breadth-First Search (BFS);Minimum-Spanning-Tree (MST);oneAPI},
+  doi={10.1109/FCCM57271.2023.00042},
+}
+
+@INPROCEEDINGS{10171586,
+  author={Van Chu, Thiem and Mizutani, Yu and Nagahara, Yuta and Kumazawa, Shungo and Kawamura, Kazushi and Yu, Jaehoon and Motomura, Masato},
+  title={Decision Forest Training Accelerator Based on Binary Feature Decomposition},
+  abstract={In recent years, while Deep Neural Networks (DNNs) have revolutionized various fields, it is widely acknowledged that they are not always the optimal solution, and complementary Machine Learning (ML) tools are necessary. For instance, developing DNN models that can effectively handle tabular data with rows and columns remains a challenging open question. Additionally, the difficulty of interpreting DNN models poses a significant obstacle that hinders their use in many practical applications where the interpretability of the inference results and the ability to offer advice on how to modify input for desired output are required. In such cases, Decision Forests (DFs) have been widely considered a promising solution.},
+  keywords={Training;Artificial neural networks;Forestry;Machine learning;Data models;decision forest;training accelerator;binary feature decomposition},
+  doi={10.1109/FCCM57271.2023.00043},
+}
+
+@INPROCEEDINGS{10171501,
+  author={Oliver, José and Álvarez, Carlos and Cervero, Teresa and Martorell, Xavier and Davis, John D. and Ayguadé, Eduard},
+  title={b8c: SpMV accelerator implementation leveraging high memory bandwidth},
+  abstract={Sparse Matrix-Vector multiplication (SpMV), computing $y=A\times x$ where $y, x$ are dense vectors and $A$ is a sparse matrix, is a key kernel in many HPC applications. Vitis Sparse Library's double precision SpMV (VSpMV) [1] is, to the best of our knowledge, the only performance-oriented, double-precision (64-bit) floating point implementation of SpMV on FPGAs equipped with High Bandwidth Memory (HBM).},
+  keywords={Bandwidth;Sparse matrices;Kernel;Field programmable gate arrays;FPGA;SpMV;HBM;HLS;double precision;High performance computing;Sparse matrix representation},
+  doi={10.1109/FCCM57271.2023.00044},
+}
+
+@INPROCEEDINGS{10171549,
+  author={Liyanage, Namitha and Wu, Yue and Deters, Alexander and Zhong, Lin},
+  title={Scalable Quantum Error Correction for Surface Codes using FPGA},
+  abstract={A fault-tolerant quantum computer must decode and correct errors faster than they appear. The faster errors can be corrected, the more time the computer can do useful work. The Union-Find (UF) decoder is promising with an average time complexity slightly higher than $O(d^{3})$. We report a distributed version of the UF decoder that exploits parallel computing resources for further speedup. Using an FPGA-based implementation, we empirically show that this distributed UF decoder has a sublinear average time complexity with regard to $d$, given $O(d^{3})$ parallel computing resources. The decoding time per measurement round decreases as $d$ increases, a first time for a quantum error decoder. The implementation employs a scalable architecture called Helios that organizes parallel computing resources into a hybrid tree-grid structure. Using Xilinx's cycle-accurate simulator, we present cycle-accurate decoding time for $d$ up to 15, with the phenomenological noise model with $p=0.1\%$. We are able to implement $d$ up to 7 with a Xilinx ZC106 FPGA, for which an average decoding time is 120 ns per measurement round. Since the decoding time per measurement round of Helios decreases with $d$, Helios can decode a surface code of arbitrarily large $d$ without a growing backlog.},
+  keywords={Fault tolerance;Quantum computing;Measurement uncertainty;Fault tolerant systems;Parallel processing;Time measurement;Decoding;n/a},
+  doi={10.1109/FCCM57271.2023.00045},
+}
+
+@INPROCEEDINGS{10171509,
+  author={Bian, Sige and Li, He and Wang, Chengcheng and Song, Changjun and Tang, Yongming},
+  title={MSBF-LSTM: Most-significant Bit-first LSTM Accelerators with Energy Efficiency Optimisations},
+  abstract={Long short-term memory (LSTM) recurrent networks are frequently applied to sequence processing problems such as speech recognition and video classification. In this paper, we propose a novel LSTM network implementation based on most-significant bit-first (MSBF) arithmetic on FPGAs, called MSBF-LSTM, to improve the energy efficiency of LSTM inference engines. Furthermore, an LSTM model compression strategy with incremental network quantization is proposed to achieve high accuracy with low-precision weights. Hardware implementations conducted on the Xilinx UltraScale+ Zynq xczu9eg FPGA demonstrate that MSBF-LSTM achieves 1.51× better energy efficiency compared with the state-of-the-art FPGA-based LSTM designs.},
+  keywords={Quantization (signal);Speech recognition;Energy efficiency;Hardware;Field programmable gate arrays;Optimization;Long short term memory;LSTM;MSBF arithmetic;FPGA},
+  doi={10.1109/FCCM57271.2023.00046},
+}
+
+@INPROCEEDINGS{10171553,
+  author={Havinga, Thijs and Jiao, Xianjun and Liu, Wei and Moerman, Ingrid},
+  title={Accelerating FPGA-Based Wi-Fi Transceiver Design and Prototyping by High-Level Synthesis},
+  abstract={Field-Programmable Gate Array (FPGA)-based Software-Defined Radio (SDR) is well-suited for experimenting with advanced wireless communication systems, as it allows to alter the architecture promptly while obtaining high performance. However, programming the FPGA using a Hardware Description Language (HDL) is a time-consuming task for FPGA developers and difficult for software developers, which limits the potential of SDR. High-Level Synthesis (HLS) tools aid the designers by allowing them to program on a higher layer of abstraction. However, if not carefully designed, it may lead to a degradation in computing performance or significant increase in resource utilization. This work shows that it is feasible to design modern Orthogonal Frequency Division Multiplex (OFDM) baseband processing modules like channel estimation and equalization using HLS without sacrificing performance and to integrate them in an HDL design to form a fully-operational FPGA-based Wi-Fi (IEEE 802.11a/g/n) transceiver. Starting from no HLS experience, a design with limited overhead in terms of latency and resource utilization as compared to the HDL approach was created in less than one month. The FPGA design generated by HLS achieved the same performance as compared to its HDL counterpart when deployed on a System-on-Chip (SoC)-based SDR, as verified by a professional wireless connectivity tester.},
+  keywords={Wireless communication;Transceivers;Software;System-on-chip;Resource management;Hardware design languages;Task analysis;software defined radio;high level synthesis;wireless communication;FPGA},
+  doi={10.1109/FCCM57271.2023.00047},
+}
+
+@INPROCEEDINGS{10171475,
+  author={Szafarczyk, Robert and Nabi, Syed Waqar and Vanderbauwhede, Wim},
+  title={Dynamically Scheduled Memory Operations in Static High-Level Synthesis},
+  abstract={Dynamically scheduled high-level synthesis (HLS) achieves higher throughput on codes with unpredictable memory accesses compared to static HLS. However, dynamic scheduling results in circuits that use more resources and have a slower critical path, even if only a small part of the circuit exhibits dynamic behavior. In this extended abstract, we propose to introduce dynamically scheduled memory operations into static HLS. Our goal is to reach the same throughput as dynamic HLS on codes with irregular memory accesses while achieving comparable resource usage and critical paths as static HLS.},
+  keywords={Schedules;Codes;Dynamic scheduling;Throughput;Behavioral sciences;HLS;dataflow;modulo scheduling;compiler},
+  doi={10.1109/FCCM57271.2023.00048},
+}
+
+@INPROCEEDINGS{10171578,
+  author={Bai, Yueyin and Zhou, Hao and Zhao, Keqing and Chen, Jianli and Yu, Jun and Wang, Kun},
+  title={Transformer-OPU: An FPGA-based Overlay Processor for Transformer Networks},
+  abstract={Existing implementations of transformer networks by field-programmable gate array (FPGA) focus only on attention computation, or suffer from fixed model structure without flexibility. In this article, we propose an FPGA-based overlay processor, named Transformer-OPU for general accelerations of transformer networks. Experimental result shows that our Transformer-OPU achieves 5.19-15.06× and 1.14-2.89× speedup compared with CPU and GPU, respectively. We also observe 1.10-2.47× better latency compared with previously customized FPGA accelerators, and is 1.45× faster than NPE.},
+  keywords={Computational modeling;Graphics processing units;Transformers;Field programmable gate arrays;n/a},
+  doi={10.1109/FCCM57271.2023.00049},
+}
+
+@INPROCEEDINGS{10171499,
+  author={Iskandar, Veronia and El Ghany, Mohamed A. Abd and Goehringer, Diana},
+  title={Compiler-Assisted Kernel Selection for FPGA-based Near-Memory Computing Platforms},
+  abstract={The speed of modern computing systems has improved significantly, thanks to advances in CMOS technology. However, the memory bandwidth of DRAM has not kept pace with these improvements in terms of latency and energy consumption, which is known as the memory wall [1]. FPGAs with high-bandwidth memory (HBM) provide significantly improved performance on memory-intensive tasks, such as graph processing and machine learning. By leveraging 3D-stacked DRAM memory on FPGAs, it is possible to realize the Near-Memory Computing (NMC) paradigm, which involves offloading some kernels to be processed close to the memory. While there have been many studies on NMC accelerators, there is no established method for determining which application kernels are suitable for execution near the HBM. To fully realize the potential of FPGA-HBM architectures, it is important to identify offloading candidates without relying on programmers' knowledge. However, this is a non-trivial task due to the complexity of modern applications. To address this issue, we propose a compiler-assisted tool-flow for the automatic selection of kernels to be offloaded.},
+  keywords={Energy consumption;Memory management;Random access memory;Machine learning;Bandwidth;CMOS technology;Complexity theory;High-bandwidth memory;characterization;near-memory computing;parallel architectures;prediction},
+  doi={10.1109/FCCM57271.2023.00050},
+}
+
+@INPROCEEDINGS{10171560,
+  author={Kljucaric, Luke and George, Alan D.},
+  title={Clustering Classification on FPGAs for Neuromorphic Feature Extraction},
+  abstract={State-of-the-art machine-learning (ML) apps are often expensive in terms of memory and computation required for high-accuracy feature extraction and object classification using frame-based sensors. By contrast, neuromorphic feature-extraction algorithms offer lower memory and compute complexity than traditional ML algorithms, which can improve the scalability of ML apps. These neuromorphic algorithms operate on neuromorphic, event-based sensor data as opposed to traditional, frame-based camera images. These neuromorphic sensors capture events at microsecond resolution with variable bandwidth. Therefore, neuromorphic algorithms require low-latency architectures to enable real-time processing. Field-programmable gate arrays (FPGAs) are reconfigurable-logic devices that can realize low-latency data paths required for real-time neuromorphic computation.},
+  keywords={Neuromorphics;Scalability;Memory management;Machine learning;Feature extraction;Real-time systems;Classification algorithms;design tools;FPGA;high-level synthesis;high-performance computing;neuromorphics},
+  doi={10.1109/FCCM57271.2023.00051},
+}
+
+@INPROCEEDINGS{10171519,
+  author={Kabir, MD Arafat and Hollis, Joshua and Panahi, Atiyehsadat and Bakos, Jason and Huang, Miaoqing and Andrews, David},
+  title={Making BRAMs Compute: Creating Scalable Computational Memory Fabric Overlays},
+  abstract={The increasing density of distributed BRAMs diffused throughout modern Field Programmable Gate Arrays (FP-GAs) is ideal for forming processor in/near memory architectures. This breaks the traditional von Neumann memory bottleneck limiting concurrency and degrading energy efficiency. Ideally, processing density should scale linearly with BRAM capacity, and clock frequencies should be set by the read/write access times of the BRAM. In this paper, we present a PIM overlay that achieves these goals. We observe an improvement of performance by 2.25 x, logic resource utilization by 2 x, and accumulation delay by 17 x compared to prior published work.},
+  keywords={Concurrent computing;Time-frequency analysis;Limiting;Memory management;Memory architecture;Logic gates;Energy efficiency;Bit-serial;Overlay;FPGA;Machine Learning;SIMD;Processor Array;Processing-in-Memory},
+  doi={10.1109/FCCM57271.2023.00052},
+}
+
+@INPROCEEDINGS{10171584,
+  author={Gandham, Sanjay and Yin, Lingxiang and Zheng, Hao and Lin, Mingjie},
+  title={OCMGen: Extended Design Space Exploration with Efficient FPGA Memory Inference},
+  abstract={Deep learning applications demand high memory storage and computational power to operate on millions of parameters. Field Programmable Gate Arrays (FPGAs), with high compute resources and the ability to store data on-chip in their distributed memory components such as Block RAM (BRAM) and Ultra RAM (URAM), are good candidates to deploy such memory-intensive applications [1]. However, without careful tailoring of the hardware design for a target device, current synthesis tools (e.g., Xilinx Vivado) can severely underutilize these RAM primitives reducing the usable on-chip memory (OCM). Consequently, this forces the accelerator to perform more frequent expensive off-chip accesses, limiting its performance.},
+  keywords={Performance evaluation;Limiting;Memory management;Random access memory;Distributed databases;Logic gates;Hardware;n/a},
+  doi={10.1109/FCCM57271.2023.00053},
+}
+
+@INPROCEEDINGS{10171531,
+  author={Peng, Bingbing and Sun, Shaoyang and Dai, Yuan and Li, Jingyuan and Qiu, Yunhui and Wang, Kaihang and Yin, Wenbo and Wang, Lingli},
+  title={PRAD: A Bayesian Optimization-based DSE Framework for Parameterized Reconfigurable Architecture Design},
+  abstract={Coarse-Grained Reconfigurable Architecture (CGRA) is a domain-specific reconfigurable architecture. Generally, the CGRA architecture consists of IO, memory, coarse-grained processing element (PE), and interconnect. Usually, ALU in PE contains a relatively complete set of operations and most of the interconnects adopt neighbor-to-neighbor (N2N) [1], switch-based [2], and combination of the connection box and switch box (CB-SB) patterns [3]. However, the complex operation sets and switch-based/CB-SB fully-connected interconnects provide sufficient reconfigurability at the cost of resource overhead. Thus, it is important to build a parameterized architecture of CGRA to achieve a balance among hardware overhead, flexibility and performance through automatic design space exploration (DSE).},
+  keywords={Costs;Switches;Hardware;Reconfigurable architectures;Space exploration;Bayes methods;n/a},
+  doi={10.1109/FCCM57271.2023.00054},
+}
+
+@INPROCEEDINGS{10171492,
+  author={Wang, Yuanfang and Li, Yu and Zhang, Haoyang and Yu, Jun and Wang, Kun},
+  title={Moth: A Hardware Accelerator for Neural Radiance Field Inference on FPGA},
+  abstract={Neural Radiance Field (NeRF) is a state-of-the-art algorithm in the field of novel view synthesis and has the potential to be used in AR/VR. However, the inference of NeRF is time-consuming. Motivated by resource-constraint scenarios on the edge and mixed reality devices, our essential idea is to bridge this gap while improving throughput and power consumption. This paper proposes a high-performance FPGA-based accelerator, with a fully-pipelined design tailored for the vanilla NeRF algorithm. We also design a mechanism to monitor the output of the rendering module to reduce operations. Experimental results show that our accelerator achieves 3.63× energy efficiency over implementation on GPU NVIDIA V100, and 1.31× speed up over state-of-the-art ASIC design if running under the same clock frequency as ASIC.},
+  keywords={Power demand;Mixed reality;Graphics processing units;Throughput;Rendering (computer graphics);Inference algorithms;Energy efficiency;FPGA;Hardware Accelerator;NeRF},
+  doi={10.1109/FCCM57271.2023.00055},
+}
+
+@INPROCEEDINGS{10171471,
+  author={Gunter, Andrew David and Wilton, Steve},
+  title={Reformulating the FPGA Routability Prediction Problem with Machine Learning},
+  abstract={Field-Programmable Custom Compute technology is now commonplace in important commercial settings. This has primarily been driven by improvements in Field-Programmable Gate Array (FPGA) technology. Commercial use cases typically demand the implementation of complex designs on large FPGAs, increasing typical FPGA design compile times. In particular, the routing compilation step can take days to complete. Amplifying the negative impact of these long compilations is that FPGA users have no guarantee that compilation will be successful.},
+  keywords={Machine learning;Routing;Field programmable gate arrays},
+  doi={10.1109/FCCM57271.2023.00057},
+}
+
+@INPROCEEDINGS{10171541,
+  author={Chen, Hanqiu and Hao, Cong},
+  title={Hardware/Software Co-design for Machine Learning Accelerators},
+  abstract={This abstract highlights challenges in machine learning accelerator design and proposes solutions through software/hardware co-design techniques. To optimize single object detection, we introduce Mask-Net, a lightweight network that eliminates redundant computation. To address hardware limitations in Dynamic Graph Neural Networks (DGNNs), we present DGNN-Booster, a graph-agnostic FPGA accelerator. Our designs are open-source, generic, and applicable to real-world scenarios.},
+  keywords={Machine learning;Object detection;Hardware;Graph neural networks;Field programmable gate arrays;hardware/software co-design;DNNs;GNNs;accelerator},
+  doi={10.1109/FCCM57271.2023.00058},
+}
+
+@INPROCEEDINGS{10171530,
+  author={Sarkar, Rishov and Hao, Cong},
+  title={From Acceleration to Accelerating Acceleration: Modernizing the Accelerator Landscape using High-Level Synthesis},
+  abstract={The field of machine learning continues to grow at an exponential rate. As conventional CPU and GPU architectures struggle to keep up with demands of real-time performance, energy efficiency, and high throughput, researchers are increasingly turning towards FPGA acceleration to solve these challenges through customized computing architectures. Recently, High-Level Synthesis (HLS) tools have emerged, aiming to bring the ease of C/C++ software development to FPGA and ASIC hardware acceleration through an automatic conversion process (“synthesis”) to RTL code. However, HLS still remains far from the level of accessibility achieved by software design, retaining most of the challenges of traditional RTL-based hardware design. For instance:},
+  keywords={Adaptation models;Software design;Computational modeling;Computer architecture;Turning;Throughput;Software;High-Level-Synthesis;FPGA;accelerators},
+  doi={10.1109/FCCM57271.2023.00059},
+}
+
+@INPROCEEDINGS{10171538,
+  author={Meyers, Vincent and Tahoori, Mehdi B.},
+  title={Power Side-Channel Attacks and Defenses for Neural Network Accelerators},
+  abstract={Neural networks are becoming increasingly utilized in a range of real-world applications, often involving privacy-sensitive or safety-critical tasks like medical image analysis or autonomous driving. Despite their usefulness, designing and training neural networks (NNs) can be costly, both in terms of financial and energy expenses [4]. Gathering and labeling training data, actual training, and fine-tuning require considerable resources. The network models themselves are also considered confidential intellectual property (IP). Additionally, the carbon footprint of model training and development has a significant impact on the environment [5].},
+  keywords={Training;Image analysis;Computational modeling;Training data;Side-channel attacks;Intellectual property;Labeling},
+  doi={10.1109/FCCM57271.2023.00060},
+}
+
+@INPROCEEDINGS{10171488,
+  author={Teng, Wenbin and Gong, Lei and Wang, Chao and Zhou, Xuehai},
+  title={Enabling Elastic Resource Management in Cloud FPGAs via A Multi-layer Collaborative Approach},
+  abstract={This paper proposes a comprehensive solution for managing resources in cloud FPGAs from application programming to accelerator deployment, which are compatible with existing FPGA virtualization frameworks. To achieve this, we leverage Continuous Passing Style-based application programming templates and dynamic task graph-based software IR and compute resource pool-based hardware IR and Access/Execute Decoupled-based computation execution patterns. A preliminary experiment shows that our method is able to make full use of idle resources in FPGAs for computation, resulting in an nearly 40% reduction in average turnaround time.},
+  keywords={Cloud computing;Programming;Dynamic scheduling;Software;Hardware;Dynamic programming;Resource management;Cloud FPGAs;Virtualization;Reconfigurable Resource Management},
+  doi={10.1109/FCCM57271.2023.00061},
+}
+
+@INPROCEEDINGS{10171442,
+  author={Lin, Yi-Chien and Prasanna, Viktor},
+  title={A Framework for Graph Machine Learning on Heterogeneous Architecture},
+  abstract={Graph Machine Learning (Graph ML) has shown great success in many domains such as Electronic Design Automation (EDA) [1], traffic prediction [2], recommendation systems [3], etc. where data is represented as graphs. In real-world scenarios, these domains often involve large-scale graphs with over billions of edges [4]; training Graph ML models on these large datasets using only a single CPU or GPU would take hours or even days [5], which calls for the need for acceleration. To provide more computing power and to efficiently process different types of workloads, state-of-the-art machines feature heterogeneous architecture [6], [7] that consists of multiple CPUs and a variety of accelerators such as GPUs, FPGAs, or AI-specific accelerators [8]–[10]. Heterogeneous architectures have great potential to accelerate Graph ML; however, due to the complexity of such platforms, accelerating Graph ML remains challenging. First, it requires extensive programming to accelerate Graph ML on a heterogeneous architecture [11]. In particular, launching each accelerator requires a different program (e.g., CUDA for GPU, Verilog for FPGA); one also needs to develop a complex host program to orchestrate the task coordination among the CPUs and the accelerators. Second, in order to achieve high performance, the Graph ML kernels on each device (i.e., the CPUs or the accelerators) need to be highly optimized. In addition, training a Graph ML on multiple devices in parallel suffers from workload imbalance and high communication overhead [12]; these issues limit the speedup that can be achieved on the heterogeneous architecture. Finally, it is challenging to build a portable design that can run on various heterogeneous architectures while achieving high performance. Portability is critical for one to build an impactful design that contributes to the research community and the industry as it allows others to easily build upon his or her work. To this end, we propose a novel framework for accelerating Graph ML training on a heterogeneous architecture. The framework aims to achieve high programmability, high performance, and high portability; we introduce how these three objectives are achieved in Section III.},
+  keywords={Training;Performance evaluation;Graphics processing units;Computer architecture;Machine learning;Programming;Task analysis;GNN;Heterogeneous-Architecture;Acceleration},
+  doi={10.1109/FCCM57271.2023.00062},
+}
+
+@INPROCEEDINGS{10171539,
+  author={Zou, Zheyuan and Gong, Lei and Wang, Chao and Zhou, Xuehai},
+  title={DataMaster: A GNN-based Data Type Optimizer for Dataflow Design in FPGA},
+  abstract={In the process of using FPGA to accelerate applications, we can obtain more efficient design by selecting appropriate data bit width and precision. However, the reasonable selection of data type needs to be determined by the designer, which often requires rich design experience and a lot of time. In this paper, we propose DataMaster, which is a GNN-based optimization framework for data types used in FPGA design. The purpose of DataMaster is to find the most suitable data bit width and precision for computing tasks at the operator level and finally obtain a hardware design with better performance and less resource consumption.},
+  keywords={Hardware;Task analysis;Field programmable gate arrays;Optimization;FPGA;HLS;ToolChains;Dataflow},
+  doi={10.1109/FCCM57271.2023.00063},
+}
